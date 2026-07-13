@@ -1,0 +1,49 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date: 07/13/2026 07:38:42 AM
+// Design Name: 
+// Module Name: alu
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
+//////////////////////////////////////////////////////////////////////////////////
+module alu(
+    input [7:0] A,
+    input [7:0] B,
+    input [3:0] ALU_sel,
+    output reg [7:0] ALU_Result
+);
+always @(*)
+begin
+    case(ALU_sel)
+        4'b0000: ALU_Result = A + B;
+        4'b0001: ALU_Result = A - B;
+        4'b0010: ALU_Result = A * B;
+        4'b0011: ALU_Result = A / B;
+        4'b0100: ALU_Result = A & B;
+        4'b0101: ALU_Result = A | B;
+        4'b0110: ALU_Result = A ^ B;
+        4'b0111: ALU_Result = ~(A | B);
+        4'b1000: ALU_Result = A << 1;
+        4'b1001: ALU_Result = A >> 1;
+        4'b1010: ALU_Result = {A[6:0],A[7]};
+        4'b1011: ALU_Result = {A[0],A[7:1]};
+        4'b1100: ALU_Result = (A > B) ? 8'd1 : 8'd0;
+        4'b1101: ALU_Result = (A == B) ? 8'd1 : 8'd0;
+        4'b1110: ALU_Result = (A < B) ? 8'd1 : 8'd0;
+        4'b1111: ALU_Result = ~A;
+        default: ALU_Result = 8'b00000000;
+    endcase
+end
+ endmodule
